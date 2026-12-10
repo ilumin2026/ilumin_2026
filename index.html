@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blog Saya | Tulisan & Tautan</title>
-<meta name="claude:search" content="Halaman blog modern bergaya link-in-bio untuk Instagram, berisi profil, tautan utama, dan daftar artikel terbaru dengan tampilan kartu yang responsif serta mendukung mode gelap.">
 <meta name="description" content="Blog pribadi dan kumpulan tautan penting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +60,7 @@
 
   .wrap { max-width: 640px; margin: 0 auto; padding: 40px 0 60px; }
 
-  /* Header / profil */
+  /* Profil */
   .profile { text-align: center; margin-bottom: 28px; }
   .avatar {
     width: 104px; height: 104px; border-radius: 50%;
@@ -110,7 +109,7 @@
   .link-btn .arrow { color: var(--muted); transition: transform .2s ease; }
   .link-btn:hover .arrow { transform: translateX(4px); color: var(--accent); }
 
-  /* Section judul */
+  /* Judul bagian */
   .section-title {
     display: flex; align-items: baseline; justify-content: space-between;
     margin-bottom: 16px;
@@ -136,6 +135,7 @@
   .cover-1 { background: linear-gradient(135deg, #e4572e, #f3a712); }
   .cover-2 { background: linear-gradient(135deg, #1f4e79, #3fa7d6); }
   .cover-3 { background: linear-gradient(135deg, #2e7d5b, #a8d672); }
+  .cover-4 { background: linear-gradient(135deg, #5b3fd6, #b38cff); }
   .post-body { padding: 18px 20px 22px; }
   .meta {
     display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
@@ -197,7 +197,7 @@
   </section>
 
   <nav class="links" aria-label="Tautan utama">
-      <a class="link-btn" href="#artikel">
+    <a class="link-btn" href="#artikel">
       <span class="icon">📝</span>
       <span class="text">Baca Artikel Terbaru<small>Tulisan terbaru di blog</small></span>
       <span class="arrow">→</span>
@@ -212,16 +212,16 @@
       <span class="text">Portofolio<small>Proyek dan pengalaman kerja</small></span>
       <span class="arrow">→</span>
     </a>
+    <a class="link-btn" href="https://drive.google.com/file/d/1185A129uGbsagjMkDQxcWYKXTR4L4pav/view?usp=sharing" target="_blank" rel="noopener">
+      <span class="icon">📄</span>
+      <span class="text">Unduh Panduan PDF<small>Protokol dan ringkasan singkat</small></span>
+      <span class="arrow">→</span>
+    </a>
     <a class="link-btn" href="#" target="_blank" rel="noopener">
       <span class="icon">✉️</span>
       <span class="text">Hubungi Saya<small>Kerja sama dan pertanyaan</small></span>
       <span class="arrow">→</span>
-    </a> 
-    <a class="link-btn" href="LINK_PDF_ANDA" target="_blank" rel="noopener">
-  <span class="icon">📄</span>
-  <span class="text">Unduh Panduan PDF<small>Protokol dan ringkasan singkat</small></span>
-  <span class="arrow">→</span>
-</a>
+    </a>
   </nav>
 
   <section id="artikel">
@@ -231,6 +231,16 @@
     </div>
 
     <div class="posts">
+      <article class="post">
+        <div class="post-cover cover-4">Cara Sehat Mengikuti Protokol Huberman</div>
+        <div class="post-body">
+          <div class="meta"><span class="tag">Kesehatan</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
+          <h3>Cara Sehat Mengikuti Protokol Huberman</h3>
+          <p>Panduan memulai kebiasaan harian dari cahaya pagi, tidur, kafein, hingga olahraga, dengan langkah yang aman dan bertahap.</p>
+          <a class="read-more" href="#">Baca selengkapnya</a>
+        </div>
+      </article>
+
       <article class="post">
         <div class="post-cover cover-1">Membangun Kebiasaan Kecil yang Berdampak Besar</div>
         <div class="post-body">
@@ -280,7 +290,7 @@
 </main>
 
 <script>
-  // Ganti tema terang/gelap (disimpan hanya selama halaman terbuka)
+  // Ganti tema terang/gelap
   const root = document.documentElement;
   const toggle = document.getElementById('themeToggle');
   toggle.addEventListener('click', () => {
@@ -289,7 +299,7 @@
     root.setAttribute('data-theme', isDark ? 'light' : 'dark');
   });
 
-  // Form langganan (demo, tanpa pengiriman ke server)
+  // Form langganan (demo, belum terhubung ke layanan email)
   document.getElementById('subForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const email = document.getElementById('email').value;
