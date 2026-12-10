@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blog Saya | Tulisan & Tautan</title>
+<meta name="claude:search" content="Halaman blog modern bergaya link-in-bio untuk Instagram, berisi profil, tautan utama, dan daftar artikel terbaru dengan tampilan kartu yang responsif serta mendukung mode gelap.">
 <meta name="description" content="Blog pribadi dan kumpulan tautan penting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +61,7 @@
 
   .wrap { max-width: 640px; margin: 0 auto; padding: 40px 0 60px; }
 
-  /* Profil */
+  /* Header / profil */
   .profile { text-align: center; margin-bottom: 28px; }
   .avatar {
     width: 104px; height: 104px; border-radius: 50%;
@@ -109,12 +110,13 @@
   .link-btn .arrow { color: var(--muted); transition: transform .2s ease; }
   .link-btn:hover .arrow { transform: translateX(4px); color: var(--accent); }
 
-  /* Judul bagian */
+  /* Section judul */
   .section-title {
     display: flex; align-items: baseline; justify-content: space-between;
     margin-bottom: 16px;
   }
   .section-title h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+  .section-title a { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
 
   /* Kartu artikel */
   .posts { display: grid; gap: 18px; }
@@ -131,7 +133,9 @@
     display: flex; align-items: flex-end; padding: 18px;
     color: #fff; font-weight: 700; font-size: 1.15rem; line-height: 1.3;
   }
-  .cover-4 { background: linear-gradient(135deg, #5b3fd6, #b38cff); }
+  .cover-1 { background: linear-gradient(135deg, #e4572e, #f3a712); }
+  .cover-2 { background: linear-gradient(135deg, #1f4e79, #3fa7d6); }
+  .cover-3 { background: linear-gradient(135deg, #2e7d5b, #a8d672); }
   .post-body { padding: 18px 20px 22px; }
   .meta {
     display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
@@ -147,53 +151,6 @@
     display: inline-block; margin-top: 12px;
     color: var(--text); font-weight: 600; text-decoration: none; font-size: 0.9rem;
     border-bottom: 2px solid var(--accent); padding-bottom: 2px;
-  }
-
-  /* Halaman artikel lengkap (tampil saat #huberman dibuka) */
-  .article { display: none; }
-  .article:target { display: block; }
-  body:has(.article:target) .home { display: none; }
-
-  .back {
-    display: inline-block; margin-bottom: 24px;
-    color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem;
-  }
-  .article-cover {
-    height: 220px; border-radius: var(--radius);
-    background: linear-gradient(135deg, #5b3fd6, #b38cff);
-    display: flex; align-items: flex-end; padding: 22px;
-    color: #fff; font-weight: 800; font-size: 1.5rem; line-height: 1.25;
-    margin-bottom: 24px;
-  }
-  .article .meta { margin-bottom: 18px; }
-  .article-body h2 {
-    font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em;
-    margin: 30px 0 10px;
-  }
-  .article-body p { color: var(--text); opacity: .88; margin-bottom: 14px; font-size: 1rem; }
-
-  /* Video */
-  .video-block { margin: 8px 0 30px; }
-  .video-block h2 {
-    font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 12px;
-  }
-  .video-wrap {
-    position: relative; width: 100%; aspect-ratio: 16 / 9;
-    border-radius: var(--radius); overflow: hidden;
-    background: #000; box-shadow: var(--shadow);
-  }
-  .video-wrap iframe {
-    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-  }
-  .video-link {
-    display: inline-block; margin-top: 12px;
-    color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem;
-  }
-
-  .note-box {
-    margin-top: 30px; padding: 18px 20px; border-radius: 16px;
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--muted); font-size: 0.92rem;
   }
 
   /* Langganan */
@@ -223,7 +180,6 @@
   @media (max-width: 480px) {
     .wrap { padding-top: 56px; }
     .post-cover { height: 140px; }
-    .article-cover { height: 180px; font-size: 1.25rem; }
   }
 </style>
 </head>
@@ -233,125 +189,93 @@
 
 <main class="wrap">
 
-  <div class="home">
+  <section class="profile">
+    <div class="avatar" aria-hidden="true">IL</div>
+    <h1>ilumin_2026</h1>
+    <p class="handle">@ilumin_2026</p>
+    <p class="bio">Saya menulis tentang pengalaman, proyek, dan hal-hal yang saya pelajari sepanjang perjalanan. Selamat datang di blog saya ✨</p>
+  </section>
 
-    <section class="profile">
-      <div class="avatar" aria-hidden="true">IL</div>
-      <h1>ilumin_2026</h1>
-      <p class="handle">@ilumin_2026</p>
-      <p class="bio">Saya menulis tentang pengalaman, proyek, dan hal-hal yang saya pelajari sepanjang perjalanan. Selamat datang di blog saya ✨</p>
-    </section>
+  <nav class="links" aria-label="Tautan utama">
+    <a class="link-btn" href="#artikel">
+      <span class="icon">📝</span>
+      <span class="text">Baca Artikel Terbaru<small>Tulisan terbaru di blog</small></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link-btn" href="#" target="_blank" rel="noopener">
+      <span class="icon">🎥</span>
+      <span class="text">Channel YouTube<small>Video dan tutorial</small></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link-btn" href="#" target="_blank" rel="noopener">
+      <span class="icon">💼</span>
+      <span class="text">Portofolio<small>Proyek dan pengalaman kerja</small></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link-btn" href="#" target="_blank" rel="noopener">
+      <span class="icon">✉️</span>
+      <span class="text">Hubungi Saya<small>Kerja sama dan pertanyaan</small></span>
+      <span class="arrow">→</span>
+    </a>
+  </nav>
 
-    <nav class="links" aria-label="Tautan utama">
-      <a class="link-btn" href="#artikel">
-        <span class="icon">📝</span>
-        <span class="text">Baca Artikel Terbaru<small>Tulisan terbaru di blog</small></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-btn" href="https://www.youtube.com/watch?v=zSgRfl4GbPw" target="_blank" rel="noopener">
-        <span class="icon">🎥</span>
-        <span class="text">Tonton di YouTube<small>Video protokol Huberman</small></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-btn" href="#" target="_blank" rel="noopener">
-        <span class="icon">💼</span>
-        <span class="text">Portofolio<small>Proyek dan pengalaman kerja</small></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-btn" href="#" target="_blank" rel="noopener">
-        <span class="icon">✉️</span>
-        <span class="text">Hubungi Saya<small>Kerja sama dan pertanyaan</small></span>
-        <span class="arrow">→</span>
-      </a>
-    </nav>
-
-    <section id="artikel">
-      <div class="section-title">
-        <h2>Artikel Terbaru</h2>
-      </div>
-
-      <div class="posts">
-        <article class="post">
-          <div class="post-cover cover-4">Cara Sehat Mengikuti Protokol Huberman</div>
-          <div class="post-body">
-            <div class="meta"><span class="tag">Kesehatan</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
-            <h3>Cara Sehat Mengikuti Protokol Huberman</h3>
-            <p>Panduan memulai kebiasaan harian dari cahaya pagi, tidur, kafein, hingga olahraga, dengan langkah yang aman dan bertahap.</p>
-            <a class="read-more" href="#huberman">Baca selengkapnya</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="subscribe">
-      <h2>Dapatkan Tulisan Baru</h2>
-      <p>Masukkan email Anda dan saya kabari setiap ada artikel baru.</p>
-      <form id="subForm">
-        <input type="email" id="email" placeholder="email@contoh.com" required aria-label="Alamat email">
-        <button type="submit">Berlangganan</button>
-      </form>
-      <div class="note" id="note"></div>
-    </section>
-
-    <footer>
-      © 2026 Nama Anda · Dibuat dengan ❤️
-    </footer>
-
-  </div>
-
-  <!-- Artikel lengkap -->
-  <article class="article" id="huberman">
-    <a class="back" href="#artikel">← Kembali ke beranda</a>
-
-    <div class="article-cover">Cara Sehat Mengikuti Protokol Huberman</div>
-
-    <div class="meta"><span class="tag">Kesehatan</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
-
-    <section class="video-block">
-      <h2>Tonton Videonya</h2>
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/zSgRfl4GbPw"
-          title="Protokol Huberman"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <a class="video-link" href="https://www.youtube.com/watch?v=zSgRfl4GbPw" target="_blank" rel="noopener">Buka di YouTube →</a>
-    </section>
-
-    <div class="article-body">
-      <p>Andrew Huberman, ahli neurosains di Stanford, dikenal lewat podcast Huberman Lab yang membahas cara kerja otak dan tubuh serta kebiasaan sehari-hari yang bisa mendukungnya. Banyak orang tertarik pada "protokol" yang ia bagikan karena bentuknya sederhana: langkah-langkah yang bisa dilakukan setiap hari. Namun, protokol yang baik hanya bermanfaat jika dijalankan dengan cara yang tepat. Berikut panduan untuk memulainya dengan sehat.</p>
-
-      <h2>Mulai dengan satu kebiasaan</h2>
-      <p>Kesalahan yang paling sering terjadi adalah langsung mencoba semua kebiasaan sekaligus. Hasilnya biasanya cepat menyerah. Pilih satu kebiasaan, jalankan selama dua sampai tiga minggu, lalu lihat apakah ada perubahan pada tidur, energi, atau suasana hati Anda sebelum menambah yang lain.</p>
-
-      <h2>Cahaya pagi</h2>
-      <p>Salah satu anjuran yang paling dikenal adalah berjemur atau berada di luar ruangan pada pagi hari. Paparan cahaya alami membantu mengatur jam biologis tubuh, sehingga Anda lebih mudah tidur di malam hari. Cukup sekitar 10 hingga 30 menit, dan tidak perlu menatap matahari langsung.</p>
-
-      <h2>Kafein dengan jeda</h2>
-      <p>Kafein tetap bisa dinikmati, tetapi waktunya perlu diatur. Banyak orang disarankan membatasi konsumsi kafein beberapa jam sebelum tidur, karena efeknya bisa bertahan lebih lama dari yang dirasakan. Jika Anda sulit tidur, coba geser jadwal kopi ke pagi atau siang hari.</p>
-
-      <h2>Tidur yang konsisten</h2>
-      <p>Jam tidur dan bangun yang relatif tetap membantu tubuh bekerja lebih teratur. Kamar yang gelap, sejuk, dan tenang juga mendukung tidur yang lebih nyenyak. Hindari layar terang beberapa puluh menit sebelum tidur, atau gunakan mode malam jika harus memakainya.</p>
-
-      <h2>Olahraga yang sesuai</h2>
-      <p>Aktivitas fisik, mulai dari jalan kaki hingga latihan beban, mendukung kesehatan tubuh dan pikiran. Anda tidak perlu langsung berlatih berat. Mulailah dari intensitas yang bisa Anda jalani secara rutin.</p>
-
-      <h2>Suplemen: berhati-hatilah</h2>
-      <p>Protokol sering membahas suplemen, tetapi tidak semua orang membutuhkannya, dan beberapa bisa berinteraksi dengan obat atau kondisi tertentu. Jika Anda ingin mencobanya, konsultasikan dulu dengan dokter atau apoteker, terutama jika Anda sedang mengonsumsi obat rutin atau memiliki riwayat penyakit.</p>
+  <section id="artikel">
+    <div class="section-title">
+      <h2>Artikel Terbaru</h2>
+      <a href="#">Lihat semua</a>
     </div>
 
-    <div class="note-box">
-      Informasi di artikel ini bersifat umum dan tidak menggantikan saran medis. Jika Anda memiliki gangguan tidur, kecemasan, atau kondisi kesehatan lain, periksakan diri ke tenaga kesehatan sebelum mengubah kebiasaan secara besar-besaran. Untuk detail protokol yang lengkap, selalu rujuk langsung ke sumber resminya.
+    <div class="posts">
+      <article class="post">
+        <div class="post-cover cover-1">Membangun Kebiasaan Kecil yang Berdampak Besar</div>
+        <div class="post-body">
+          <div class="meta"><span class="tag">Produktivitas</span><span>10 Des 2026</span><span>· 5 menit baca</span></div>
+          <h3>Membangun Kebiasaan Kecil yang Berdampak Besar</h3>
+          <p>Perubahan besar biasanya dimulai dari langkah-langkah sederhana yang dilakukan secara konsisten setiap hari.</p>
+          <a class="read-more" href="#">Baca selengkapnya</a>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post-cover cover-2">Catatan dari Lapangan: Mengelola Proyek Gedung</div>
+        <div class="post-body">
+          <div class="meta"><span class="tag">Pengalaman</span><span>3 Des 2026</span><span>· 7 menit baca</span></div>
+          <h3>Catatan dari Lapangan: Mengelola Proyek Gedung</h3>
+          <p>Berbagi pelajaran tentang koordinasi tim, pengendalian mutu, dan menjaga jadwal tetap berjalan.</p>
+          <a class="read-more" href="#">Baca selengkapnya</a>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="post-cover cover-3">Belajar Menganalisis Data Tanpa Takut Angka</div>
+        <div class="post-body">
+          <div class="meta"><span class="tag">Belajar</span><span>26 Nov 2026</span><span>· 6 menit baca</span></div>
+          <h3>Belajar Menganalisis Data Tanpa Takut Angka</h3>
+          <p>Panduan ringan memahami statistik dasar dan cara menerapkannya dalam keseharian kerja.</p>
+          <a class="read-more" href="#">Baca selengkapnya</a>
+        </div>
+      </article>
     </div>
-  </article>
+  </section>
+
+  <section class="subscribe">
+    <h2>Dapatkan Tulisan Baru</h2>
+    <p>Masukkan email Anda dan saya kabari setiap ada artikel baru.</p>
+    <form id="subForm">
+      <input type="email" id="email" placeholder="email@contoh.com" required aria-label="Alamat email">
+      <button type="submit">Berlangganan</button>
+    </form>
+    <div class="note" id="note"></div>
+  </section>
+
+  <footer>
+    © 2026 ilumin_2026 · Dibuat dengan ❤️
+  </footer>
 
 </main>
 
 <script>
-  // Ganti tema terang/gelap
+  // Ganti tema terang/gelap (disimpan hanya selama halaman terbuka)
   const root = document.documentElement;
   const toggle = document.getElementById('themeToggle');
   toggle.addEventListener('click', () => {
@@ -360,7 +284,7 @@
     root.setAttribute('data-theme', isDark ? 'light' : 'dark');
   });
 
-  // Form langganan (demo, belum terhubung ke layanan email)
+  // Form langganan (demo, tanpa pengiriman ke server)
   document.getElementById('subForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const email = document.getElementById('email').value;
