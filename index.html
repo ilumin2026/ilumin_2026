@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ilumin_2026 | Tulisan & Tautan</title>
-<meta name="description" content="Blog pribadi dan kumpulan tautan penting dari ilumin_2026.">
+<title>Blog Saya | Tulisan & Tautan</title>
+<meta name="description" content="Blog pribadi dan kumpulan tautan penting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -310,3 +310,63 @@
     <section class="video-block">
       <h2>Tonton Videonya</h2>
       <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/zSgRfl4GbPw"
+          title="Protokol Huberman"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <a class="video-link" href="https://www.youtube.com/watch?v=zSgRfl4GbPw" target="_blank" rel="noopener">Buka di YouTube →</a>
+    </section>
+
+    <div class="article-body">
+      <p>Andrew Huberman, ahli neurosains di Stanford, dikenal lewat podcast Huberman Lab yang membahas cara kerja otak dan tubuh serta kebiasaan sehari-hari yang bisa mendukungnya. Banyak orang tertarik pada "protokol" yang ia bagikan karena bentuknya sederhana: langkah-langkah yang bisa dilakukan setiap hari. Namun, protokol yang baik hanya bermanfaat jika dijalankan dengan cara yang tepat. Berikut panduan untuk memulainya dengan sehat.</p>
+
+      <h2>Mulai dengan satu kebiasaan</h2>
+      <p>Kesalahan yang paling sering terjadi adalah langsung mencoba semua kebiasaan sekaligus. Hasilnya biasanya cepat menyerah. Pilih satu kebiasaan, jalankan selama dua sampai tiga minggu, lalu lihat apakah ada perubahan pada tidur, energi, atau suasana hati Anda sebelum menambah yang lain.</p>
+
+      <h2>Cahaya pagi</h2>
+      <p>Salah satu anjuran yang paling dikenal adalah berjemur atau berada di luar ruangan pada pagi hari. Paparan cahaya alami membantu mengatur jam biologis tubuh, sehingga Anda lebih mudah tidur di malam hari. Cukup sekitar 10 hingga 30 menit, dan tidak perlu menatap matahari langsung.</p>
+
+      <h2>Kafein dengan jeda</h2>
+      <p>Kafein tetap bisa dinikmati, tetapi waktunya perlu diatur. Banyak orang disarankan membatasi konsumsi kafein beberapa jam sebelum tidur, karena efeknya bisa bertahan lebih lama dari yang dirasakan. Jika Anda sulit tidur, coba geser jadwal kopi ke pagi atau siang hari.</p>
+
+      <h2>Tidur yang konsisten</h2>
+      <p>Jam tidur dan bangun yang relatif tetap membantu tubuh bekerja lebih teratur. Kamar yang gelap, sejuk, dan tenang juga mendukung tidur yang lebih nyenyak. Hindari layar terang beberapa puluh menit sebelum tidur, atau gunakan mode malam jika harus memakainya.</p>
+
+      <h2>Olahraga yang sesuai</h2>
+      <p>Aktivitas fisik, mulai dari jalan kaki hingga latihan beban, mendukung kesehatan tubuh dan pikiran. Anda tidak perlu langsung berlatih berat. Mulailah dari intensitas yang bisa Anda jalani secara rutin.</p>
+
+      <h2>Suplemen: berhati-hatilah</h2>
+      <p>Protokol sering membahas suplemen, tetapi tidak semua orang membutuhkannya, dan beberapa bisa berinteraksi dengan obat atau kondisi tertentu. Jika Anda ingin mencobanya, konsultasikan dulu dengan dokter atau apoteker, terutama jika Anda sedang mengonsumsi obat rutin atau memiliki riwayat penyakit.</p>
+    </div>
+
+    <div class="note-box">
+      Informasi di artikel ini bersifat umum dan tidak menggantikan saran medis. Jika Anda memiliki gangguan tidur, kecemasan, atau kondisi kesehatan lain, periksakan diri ke tenaga kesehatan sebelum mengubah kebiasaan secara besar-besaran. Untuk detail protokol yang lengkap, selalu rujuk langsung ke sumber resminya.
+    </div>
+  </article>
+
+</main>
+
+<script>
+  // Ganti tema terang/gelap
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  });
+
+  // Form langganan (demo, belum terhubung ke layanan email)
+  document.getElementById('subForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    document.getElementById('note').textContent = 'Terima kasih! ' + email + ' sudah terdaftar (demo).';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
