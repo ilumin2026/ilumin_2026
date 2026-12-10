@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Blog Saya | Tulisan & Tautan</title>
-<meta name="description" content="Blog pribadi dan kumpulan tautan penting.">
+<title>ilumin_2026 | Tulisan & Tautan</title>
+<meta name="description" content="Blog pribadi dan kumpulan tautan penting dari ilumin_2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -110,10 +110,7 @@
   .link-btn:hover .arrow { transform: translateX(4px); color: var(--accent); }
 
   /* Judul bagian */
-  .section-title {
-    display: flex; align-items: baseline; justify-content: space-between;
-    margin-bottom: 16px;
-  }
+  .section-title { margin-bottom: 16px; }
   .section-title h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
 
   /* Kartu artikel */
@@ -131,6 +128,7 @@
     display: flex; align-items: flex-end; padding: 18px;
     color: #fff; font-weight: 700; font-size: 1.15rem; line-height: 1.3;
   }
+  .cover-2 { background: linear-gradient(135deg, #2e7d5b, #a8d672); }
   .cover-4 { background: linear-gradient(135deg, #5b3fd6, #b38cff); }
   .post-body { padding: 18px 20px 22px; }
   .meta {
@@ -149,7 +147,7 @@
     border-bottom: 2px solid var(--accent); padding-bottom: 2px;
   }
 
-  /* Halaman artikel lengkap (tampil saat #huberman dibuka) */
+  /* Halaman artikel lengkap (tampil saat ID-nya dibuka) */
   .article { display: none; }
   .article:target { display: block; }
   body:has(.article:target) .home { display: none; }
@@ -160,7 +158,6 @@
   }
   .article-cover {
     height: 220px; border-radius: var(--radius);
-    background: linear-gradient(135deg, #5b3fd6, #b38cff);
     display: flex; align-items: flex-end; padding: 22px;
     color: #fff; font-weight: 800; font-size: 1.5rem; line-height: 1.25;
     margin-bottom: 24px;
@@ -258,11 +255,6 @@
         <span class="text">Portofolio<small>Proyek dan pengalaman kerja</small></span>
         <span class="arrow">→</span>
       </a>
-      <a class="link-btn" href="https://drive.google.com/file/d/1185A129uGbsagjMkDQxcWYKXTR4L4pav/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="icon">📄</span>
-        <span class="text">Unduh Panduan PDF<small>Protokol dan ringkasan singkat</small></span>
-        <span class="arrow">→</span>
-      </a>
       <a class="link-btn" href="#" target="_blank" rel="noopener">
         <span class="icon">✉️</span>
         <span class="text">Hubungi Saya<small>Kerja sama dan pertanyaan</small></span>
@@ -276,6 +268,17 @@
       </div>
 
       <div class="posts">
+
+        <article class="post">
+          <div class="post-cover cover-2">Protokol URST untuk Tidur yang Lebih Berkualitas</div>
+          <div class="post-body">
+            <div class="meta"><span class="tag">Tidur</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
+            <h3>Protokol URST untuk Tidur yang Lebih Berkualitas</h3>
+            <p>Empat pilar sederhana untuk memperbaiki kamar, rutinitas, suplemen, dan cara mengukur kemajuan tidur Anda.</p>
+            <a class="read-more" href="#urst">Baca selengkapnya</a>
+          </div>
+        </article>
+
         <article class="post">
           <div class="post-cover cover-4">Cara Sehat Mengikuti Protokol Huberman</div>
           <div class="post-body">
@@ -285,6 +288,7 @@
             <a class="read-more" href="#huberman">Baca selengkapnya</a>
           </div>
         </article>
+
       </div>
     </section>
 
@@ -304,11 +308,58 @@
 
   </div>
 
-  <!-- Artikel lengkap -->
+  <!-- Artikel URST -->
+  <article class="article" id="urst">
+    <a class="back" href="#artikel">← Kembali ke beranda</a>
+
+    <div class="article-cover cover-2">Protokol URST untuk Tidur yang Lebih Berkualitas</div>
+
+    <div class="meta"><span class="tag">Tidur</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
+
+    <section class="video-block">
+      <h2>Tonton Videonya</h2>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/sUHb67PtqK4?start=17"
+          title="Protokol URST"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <a class="video-link" href="https://youtu.be/sUHb67PtqK4?t=17" target="_blank" rel="noopener">Buka di YouTube →</a>
+    </section>
+
+    <div class="article-body">
+      <p>Tidur sering dianggap hanya soal berapa lama kita memejamkan mata. Padahal, kualitas tidur sangat bergantung pada kebiasaan dan lingkungan di sekitar kita. Dalam video yang dibahas Dan Go, ada empat pilar yang dikenal sebagai URST: Environment, Routine, Supplementation, dan Tracking. Ia menekankan bahwa ketika kualitas tidur membaik, energi dan kesehatan secara keseluruhan ikut membaik.</p>
+
+      <h2>Environment: menjadikan kamar untuk tidur</h2>
+      <p>Kamar tidur sebaiknya hanya digunakan untuk tidur dan aktivitas intim, bukan untuk bekerja atau menonton di ranjang. Lampu sebaiknya diredupkan di malam hari, dan tirai yang menghalangi cahaya jalan atau lampu luar bisa membantu. Masker tidur juga bisa dipakai jika kamar sulit dibuat gelap.</p>
+      <p>Video ini juga membahas mouth taping, yaitu menutup mulut dengan selotip agar tidur lewat hidung. Cara ini tidak cocok untuk semua orang. Jangan melakukannya jika hidung sedang tersumbat, sering sulit bernapas, atau memiliki gangguan napas saat tidur. Konsultasikan dulu dengan dokter sebelum mencobanya.</p>
+
+      <h2>Routine: konsistensi adalah kunci</h2>
+      <p>Pergi tidur dan bangun di jam yang sama setiap hari, termasuk akhir pekan, membantu tubuh memiliki ritme yang stabil. Paparan cahaya terang di pagi hari juga dianjurkan karena membantu mengatur jam biologis. Selain itu, berhentilah makan sekitar 3 sampai 5 jam sebelum tidur agar tubuh tidak sibuk mencerna ketika seharusnya beristirahat.</p>
+
+      <h2>Supplementation: teh dan suplemen malam</h2>
+      <p>Dalam videonya, Dan Go menyebut ritual teh tidur yang berisi teh chamomile, glycine, magnesium glycinate, dan sedikit elektrolit. Chamomile dikenal mengandung apigenin yang sering dikaitkan dengan rasa tenang. Namun, tidak ada jaminan hasil yang sama untuk setiap orang, dan suplemen tetap perlu dikonsultasikan dengan dokter atau apoteker, terutama jika Anda sedang mengonsumsi obat rutin atau memiliki kondisi kesehatan tertentu. Klaim bahwa elektrolit dapat mengurangi frekuensi terbangun untuk buang air kecil sebaiknya juga dibicarakan dengan dokter.</p>
+
+      <h2>Tracking: mengukur kemajuan</h2>
+      <p>Mencatat kualitas tidur membantu Anda melihat apakah kebiasaan baru benar-benar berpengaruh. Video ini menyoroti tidur nyenyak (deep sleep), tidur REM, dan latensi tidur, yaitu waktu yang dibutuhkan untuk benar-benar tertidur. Apple Watch disebut sebagai salah satu pilihan pelacak. Perlu diingat bahwa pelacak tidur hanya memberi perkiraan, jadi gunakan angkanya untuk melihat tren, bukan sebagai diagnosis.</p>
+
+      <h2>Mulai dari satu pilar</h2>
+      <p>Tidak perlu menjalankan empat pilar sekaligus. Mulailah dengan satu yang paling mudah, misalnya jam tidur yang konsisten selama dua minggu. Setelah itu, tambahkan pilar berikutnya dan perhatikan perubahannya.</p>
+    </div>
+
+    <div class="note-box">
+      Artikel ini merangkum isi video untuk tujuan informasi dan tidak menggantikan saran medis. Jika Anda sering sulit tidur, mendengkur keras, atau tetap lelah meski sudah cukup tidur, periksakan diri ke dokter.
+    </div>
+  </article>
+
+  <!-- Artikel Huberman -->
   <article class="article" id="huberman">
     <a class="back" href="#artikel">← Kembali ke beranda</a>
 
-    <div class="article-cover">Cara Sehat Mengikuti Protokol Huberman</div>
+    <div class="article-cover cover-4">Cara Sehat Mengikuti Protokol Huberman</div>
 
     <div class="meta"><span class="tag">Kesehatan</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
 
