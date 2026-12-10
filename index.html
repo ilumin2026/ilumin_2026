@@ -65,9 +65,9 @@
   .avatar {
     width: 104px; height: 104px; border-radius: 50%;
     margin: 0 auto 16px;
+    display: block;
+    object-fit: cover;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid; place-items: center;
-    color: #fff; font-size: 2.2rem; font-weight: 800;
     box-shadow: var(--shadow);
   }
   .profile h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
@@ -233,7 +233,7 @@
   <div class="home">
 
     <section class="profile">
-      <div class="avatar" aria-hidden="true">IL</div>
+      <img class="avatar" src="avatar.jpeg" alt="Foto profil ilumin_2026">
       <h1>ilumin_2026</h1>
       <p class="handle">@ilumin_2026</p>
       <p class="bio">Saya menulis tentang pengalaman, proyek, dan hal-hal yang saya pelajari sepanjang perjalanan. Selamat datang di blog saya ✨</p>
