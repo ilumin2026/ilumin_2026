@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ilumin_2026 | Tulisan & Tautan</title>
-<meta name="description" content="Blog pribadi dan kumpulan tautan penting dari ilumin_2026.">
+<title>The Power of Discipline | Literature Review</title>
+<meta name="description" content="Literature review and executive summary of The Power of Discipline by Daniel Walter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f5f4f0;
@@ -15,10 +15,11 @@
     --text: #15171c;
     --muted: #6b6f7b;
     --accent: #e4572e;
-    --accent-2: #f3a712;
     --border: #e6e4de;
+    --callout: #f1f6f8;
+    --callout-border: #2e6f8e;
     --shadow: 0 10px 30px rgba(20, 20, 30, 0.08);
-    --radius: 20px;
+    --radius: 16px;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
@@ -28,8 +29,9 @@
       --text: #f2f2f4;
       --muted: #9a9eab;
       --accent: #ff7a50;
-      --accent-2: #ffc247;
       --border: #262933;
+      --callout: #1b2530;
+      --callout-border: #5aa3c7;
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
       color-scheme: dark;
     }
@@ -40,457 +42,157 @@
     --text: #f2f2f4;
     --muted: #9a9eab;
     --accent: #ff7a50;
-    --accent-2: #ffc247;
     --border: #262933;
+    --callout: #1b2530;
+    --callout-border: #5aa3c7;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  html { scroll-behavior: smooth; }
   body {
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    min-height: 100vh;
-    line-height: 1.6;
+    line-height: 1.7;
     padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
     -webkit-font-smoothing: antialiased;
   }
 
-  .wrap { max-width: 640px; margin: 0 auto; padding: 40px 0 60px; }
-
-  /* Profil */
-  .profile { text-align: center; margin-bottom: 28px; }
-  .avatar {
-    width: 104px; height: 104px; border-radius: 50%;
-    margin: 0 auto 16px;
-    display: block;
-    object-fit: cover;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    box-shadow: var(--shadow);
-  }
-  .profile h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
-  .profile .handle { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
-  .profile .bio { margin: 14px auto 0; max-width: 460px; color: var(--muted); font-size: 0.98rem; }
-
   .theme-toggle {
-    position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); right: 14px;
+    position: fixed; top: 14px; right: 14px;
     width: 42px; height: 42px; border-radius: 50%;
     border: 1px solid var(--border); background: var(--surface);
     color: var(--text); cursor: pointer; font-size: 1.1rem;
     box-shadow: var(--shadow); z-index: 10;
   }
 
-  /* Tombol tautan */
-  .links { display: grid; gap: 12px; margin-bottom: 44px; }
-  .link-btn {
-    display: flex; align-items: center; gap: 14px;
-    padding: 16px 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    color: var(--text); text-decoration: none; font-weight: 600;
-    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-  }
-  .link-btn:hover, .link-btn:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-    border-color: var(--accent);
-    outline: none;
-  }
-  .link-btn .icon {
-    width: 40px; height: 40px; border-radius: 12px;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    display: grid; place-items: center; font-size: 1.15rem; flex-shrink: 0;
-  }
-  .link-btn .text { flex: 1; }
-  .link-btn .text small { display: block; color: var(--muted); font-weight: 400; font-size: 0.82rem; }
-  .link-btn .arrow { color: var(--muted); transition: transform .2s ease; }
-  .link-btn:hover .arrow { transform: translateX(4px); color: var(--accent); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 0 72px; }
 
-  /* Judul bagian */
-  .section-title { margin-bottom: 16px; }
-  .section-title h2 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+  .label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+  }
+  h1 {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 12px;
+  }
+  .subtitle {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-style: italic; color: var(--muted); font-size: 1.02rem;
+  }
+  .byline {
+    margin-top: 16px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem; color: var(--muted);
+  }
+  .byline strong { color: var(--text); font-weight: 600; }
 
-  /* Kartu artikel */
-  .posts { display: grid; gap: 18px; }
-  .post {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition: transform .2s ease, box-shadow .2s ease;
+  .video-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    border-radius: var(--radius); overflow: hidden;
+    background: #000; box-shadow: var(--shadow);
+    margin: 32px 0 12px;
   }
-  .post:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-  .post-cover {
-    height: 170px;
-    display: flex; align-items: flex-end; padding: 18px;
-    color: #fff; font-weight: 700; font-size: 1.15rem; line-height: 1.3;
-  }
-  .cover-2 { background: linear-gradient(135deg, #2e7d5b, #a8d672); }
-  .cover-4 { background: linear-gradient(135deg, #5b3fd6, #b38cff); }
-  .post-body { padding: 18px 20px 22px; }
-  .meta {
-    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
-    font-size: 0.8rem; color: var(--muted); margin-bottom: 8px;
-  }
-  .tag {
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-    color: var(--accent); padding: 2px 10px; border-radius: 999px; font-weight: 600;
-  }
-  .post h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 6px; }
-  .post p { color: var(--muted); font-size: 0.95rem; }
-  .read-more {
-    display: inline-block; margin-top: 12px;
-    color: var(--text); font-weight: 600; text-decoration: none; font-size: 0.9rem;
-    border-bottom: 2px solid var(--accent); padding-bottom: 2px;
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-link {
+    display: inline-block; color: var(--accent); text-decoration: none;
+    font-weight: 600; font-size: 0.92rem; margin-bottom: 8px;
   }
 
-  /* Halaman artikel lengkap (tampil saat ID-nya dibuka) */
-  .article { display: none; }
-  .article:target { display: block; }
-  body:has(.article:target) .home { display: none; }
+  h2 {
+    font-family: "Inter", sans-serif;
+    font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em;
+    margin: 40px 0 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  p { margin-bottom: 16px; color: var(--text); opacity: .9; }
+  ul { margin: 0 0 18px 22px; }
+  li { margin-bottom: 10px; opacity: .9; }
+  strong { font-weight: 700; }
+
+  .callout {
+    margin: 22px 0;
+    padding: 18px 22px;
+    background: var(--callout);
+    border-left: 4px solid var(--callout-border);
+    border-radius: 8px;
+  }
+  .callout p { margin: 0; }
+
+  .note-box {
+    margin-top: 40px; padding: 18px 20px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); font-size: 0.92rem;
+  }
 
   .back {
     display: inline-block; margin-bottom: 24px;
     color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem;
   }
-  .article-cover {
-    height: 220px; border-radius: var(--radius);
-    display: flex; align-items: flex-end; padding: 22px;
-    color: #fff; font-weight: 800; font-size: 1.5rem; line-height: 1.25;
-    margin-bottom: 24px;
-  }
-  .article .meta { margin-bottom: 18px; }
-  .article-body h2 {
-    font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em;
-    margin: 30px 0 10px;
-  }
-  .article-body p { color: var(--text); opacity: .88; margin-bottom: 14px; font-size: 1rem; }
-
-  /* Video */
-  .video-block { margin: 8px 0 30px; }
-  .video-block h2 {
-    font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 12px;
-  }
-  .video-wrap {
-    position: relative; width: 100%; aspect-ratio: 16 / 9;
-    border-radius: var(--radius); overflow: hidden;
-    background: #000; box-shadow: var(--shadow);
-  }
-  .video-wrap iframe {
-    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-  }
-  .video-link {
-    display: inline-block; margin-top: 12px;
-    color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem;
-  }
-
-  .note-box {
-    margin-top: 30px; padding: 18px 20px; border-radius: 16px;
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--muted); font-size: 0.92rem;
-  }
-
-  /* Langganan */
-  .subscribe {
-    margin-top: 44px; padding: 26px 22px; text-align: center;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  }
-  .subscribe h2 { font-size: 1.15rem; margin-bottom: 6px; }
-  .subscribe p { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; }
-  .subscribe form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-  .subscribe input {
-    flex: 1 1 200px; padding: 12px 14px; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--bg); color: var(--text);
-    font: inherit;
-  }
-  .subscribe input:focus { outline: 2px solid var(--accent); border-color: transparent; }
-  .subscribe button {
-    padding: 12px 20px; border: none; border-radius: 12px; cursor: pointer;
-    background: var(--accent); color: #fff; font: inherit; font-weight: 700;
-  }
-  .subscribe .note { margin-top: 10px; font-size: 0.85rem; color: var(--accent); min-height: 1.2em; }
-
-  footer {
-    text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 36px;
-  }
 
   @media (max-width: 480px) {
-    .wrap { padding-top: 56px; }
-    .post-cover { height: 140px; }
-    .article-cover { height: 180px; font-size: 1.25rem; }
+    .wrap { padding-top: 40px; }
   }
 </style>
 </head>
 <body>
 
-<button class="theme-toggle" id="themeToggle" aria-label="Ganti tema terang/gelap">🌓</button>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">🌓</button>
 
 <main class="wrap">
 
-  <div class="home">
+  <a class="back" href="#">← Kembali</a>
 
-    <section class="profile">
-      <img class="avatar" src="avatar.jpeg" alt="Foto profil ilumin_2026">
-      <h1>ilumin_2026</h1>
-      <p class="handle">@ilumin_2026</p>
-      <p class="bio">Saya menulis tentang pengalaman, proyek, dan hal-hal yang saya pelajari sepanjang perjalanan. Selamat datang di blog saya ✨</p>
-    </section>
+  <p class="label">Literature Review &amp; Executive Summary</p>
+  <h1>The Power of Discipline: How to Use Self Control and Mental Toughness to Achieve Your Goals</h1>
+  <p class="subtitle">Core hypothesis, research synthesis, and chapter-by-chapter summary</p>
+  <p class="byline"><strong>Author:</strong> Daniel Walter (2020) &nbsp;|&nbsp; <strong>ISBN:</strong> 979-8631735408 &nbsp;|&nbsp; <strong>Original length:</strong> 107 pages</p>
 
-    <nav class="links" aria-label="Tautan utama">
-      <a class="link-btn" href="#artikel">
-        <span class="icon">📝</span>
-        <span class="text">Baca Artikel Terbaru<small>Tulisan terbaru di blog</small></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-btn" href="https://youtu.be/sUHb67PtqK4?si=x_TNDcgI6aJGxIM3" target="_blank" rel="noopener">
-        <span class="icon">🎥</span>
-        <span class="text">Video Protokol URST<small>Tidur yang lebih berkualitas</small></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-btn" href="https://youtu.be/AKGrmY8OSHM" target="_blank" rel="noopener">
-        <span class="icon">🧘</span>
-        <span class="text">Video NSDR 10 Menit<small>Relaksasi untuk sistem saraf</small></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-btn" href="https://www.youtube.com/watch?v=zSgRfl4GbPw" target="_blank" rel="noopener">
-        <span class="icon">🎥</span>
-        <span class="text">Video Protokol Huberman<small>Cara memulai dengan sehat</small></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-btn" href="#" target="_blank" rel="noopener">
-        <span class="icon">💼</span>
-        <span class="text">Portofolio<small>Proyek dan pengalaman kerja</small></span>
-        <span class="arrow">→</span>
-      </a>
-      <a class="link-btn" href="#" target="_blank" rel="noopener">
-        <span class="icon">✉️</span>
-        <span class="text">Hubungi Saya<small>Kerja sama dan pertanyaan</small></span>
-        <span class="arrow">→</span>
-      </a>
-    </nav>
+  <div class="video-wrap">
+    <iframe
+      src="https://www.youtube.com/embed/g4bXr74BRiI"
+      title="The Power of Discipline"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+  <a class="video-link" href="https://youtu.be/g4bXr74BRiI" target="_blank" rel="noopener">Buka di YouTube →</a>
 
-    <section id="artikel">
-      <div class="section-title">
-        <h2>Artikel Terbaru</h2>
-      </div>
+  <h2>1. Core Hypothesis</h2>
+  <p><em>The Power of Discipline</em> is a self-development guide that looks at how self-control works through the lenses of neuroscience, behavioral psychology, military mental conditioning, and Zen philosophy. It builds on a finding by psychology professor John C. Norcross that fewer than 10% of New Year's resolutions are ever achieved. Walter argues that most long-term goals fail for one root cause: a lack of self-discipline.</p>
 
-      <div class="posts">
-
-        <article class="post">
-          <div class="post-cover cover-4">Panduan NSDR 10 Menit untuk Menenangkan Sistem Saraf</div>
-          <div class="post-body">
-            <div class="meta"><span class="tag">Relaksasi</span><span>10 Des 2026</span><span>· 5 menit baca</span></div>
-            <h3>Panduan NSDR 10 Menit untuk Menenangkan Sistem Saraf</h3>
-            <p>Latihan rebahan singkat untuk menurunkan ketegangan, mengurangi kelelahan, dan membantu tubuh kembali tenang.</p>
-            <a class="read-more" href="#nsdr">Baca selengkapnya</a>
-          </div>
-        </article>
-
-        <article class="post">
-          <div class="post-cover cover-2">Protokol URST untuk Tidur yang Lebih Berkualitas</div>
-          <div class="post-body">
-            <div class="meta"><span class="tag">Tidur</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
-            <h3>Protokol URST untuk Tidur yang Lebih Berkualitas</h3>
-            <p>Empat pilar sederhana untuk memperbaiki kamar, rutinitas, suplemen, dan cara mengukur kemajuan tidur Anda.</p>
-            <a class="read-more" href="#urst">Baca selengkapnya</a>
-          </div>
-        </article>
-
-        <article class="post">
-          <div class="post-cover cover-4">Cara Sehat Mengikuti Protokol Huberman</div>
-          <div class="post-body">
-            <div class="meta"><span class="tag">Kesehatan</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
-            <h3>Cara Sehat Mengikuti Protokol Huberman</h3>
-            <p>Panduan memulai kebiasaan harian dari cahaya pagi, tidur, kafein, hingga olahraga, dengan langkah yang aman dan bertahap.</p>
-            <a class="read-more" href="#huberman">Baca selengkapnya</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="subscribe">
-      <h2>Dapatkan Tulisan Baru</h2>
-      <p>Masukkan email Anda dan saya kabari setiap ada artikel baru.</p>
-      <form id="subForm">
-        <input type="email" id="email" placeholder="email@contoh.com" required aria-label="Alamat email">
-        <button type="submit">Berlangganan</button>
-      </form>
-      <div class="note" id="note"></div>
-    </section>
-
-    <footer>
-      © 2026 ilumin_2026 · Dibuat dengan ❤️
-    </footer>
-
+  <div class="callout">
+    <p><strong>Central hypothesis:</strong> Self-discipline is not an innate trait that only a few people have. It is a biological and psychological skill that can be trained and strengthened systematically, much like a physical muscle.</p>
   </div>
 
-  <!-- Artikel NSDR -->
-  <article class="article" id="nsdr">
-    <a class="back" href="#artikel">← Kembali ke beranda</a>
+  <p>From this idea, the author develops three main propositions that shape the rest of the book:</p>
+  <ul>
+    <li><strong>The master key to success:</strong> Drawing on Kurt Kopmeyer's decades of research on success principles, the book argues that without self-discipline, the other principles, including intelligence and natural talent, are unlikely to lift a person far above average.</li>
+    <li><strong>Training willpower:</strong> Willpower is treated as a capacity that can be practiced and built up over time, rather than a fixed personality trait.</li>
+    <li><strong>Practical systems:</strong> Discipline is developed through repeatable habits and routines, supported by an understanding of how the brain responds to effort, reward, and discomfort.</li>
+  </ul>
 
-    <div class="article-cover cover-4">Panduan NSDR 10 Menit untuk Menenangkan Sistem Saraf</div>
+  <h2>Catatan Penting</h2>
+  <p>This review is a condensed summary of the book's main ideas and is not a substitute for reading the original. Some of the scientific claims in self-help books are simplified, so it is useful to check the underlying research for topics that matter to you, especially in health and mental well-being.</p>
 
-    <div class="meta"><span class="tag">Relaksasi</span><span>10 Des 2026</span><span>· 5 menit baca</span></div>
-
-    <section class="video-block">
-      <h2>Ikuti panduannya</h2>
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/AKGrmY8OSHM?start=23"
-          title="Panduan NSDR 10 Menit"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <a class="video-link" href="https://youtu.be/AKGrmY8OSHM?t=23" target="_blank" rel="noopener">Buka di YouTube →</a>
-    </section>
-
-    <div class="article-body">
-      <p>Non-Sleep Deep Rest (NSDR) adalah latihan relaksasi berbaring atau duduk dengan mata terpejam, yang dipandu dengan suara tenang. Dalam video ini, Dr. Andrew Huberman dari Stanford memandu sesi sekitar 10 menit untuk membantu menenangkan sistem saraf dan mengurangi rasa lelah. Latihan ini tidak dimaksudkan untuk menggantikan tidur, tetapi bisa menjadi jeda singkat di tengah hari yang padat.</p>
-
-      <h2>Persiapan</h2>
-      <p>Duduk atau berbaring dengan nyaman, lalu pejamkan mata. Tidak perlu usaha khusus, cukup biarkan tubuh menemukan posisi yang santai.</p>
-
-      <h2>Pernapasan perlahan</h2>
-      <p>Latihan dimulai dengan napas dalam, lalu dilanjutkan dengan embusan napas yang panjang dan lembut melalui bibir yang sedikit dikerucutkan. Pola napas seperti ini membantu memperlambat detak jantung dan membuat tubuh lebih rileks.</p>
-
-      <h2>Pemindaian tubuh</h2>
-      <p>Bagian berikutnya adalah membayangkan cahaya lembut yang bergerak perlahan dari kaki, lalu naik ke tubuh bagian bawah, perut, dada, lengan, hingga kepala. Tujuannya adalah memperhatikan sensasi fisik tanpa menilai atau mengejarnya, sehingga pikiran yang berlarian bisa ikut tenang.</p>
-
-      <h2>Relaksasi lebih dalam</h2>
-      <p>Di tahap akhir, bayangan cahaya itu dibuat semakin redup, mengajak tubuh masuk ke keadaan yang lebih santai.</p>
-
-      <h2>Kembali perlahan</h2>
-      <p>Sesi ditutup dengan menggerakkan tubuh pelan-pelan, lalu membuka mata. Di sini ditekankan bahwa kondisi tubuh dan respons saraf dapat diatur secara bertahap melalui latihan.</p>
-
-      <h2>Cara mencobanya</h2>
-      <p>Pilih waktu yang tenang, misalnya setelah makan siang atau sebelum tidur, dan pastikan tidak ada yang perlu dikerjakan selama 10 menit ke depan. Jika pikiran terus melayang, itu wajar. Cukup kembali ke napas, lalu lanjutkan.</p>
-    </div>
-
-    <div class="note-box">
-      Latihan ini bersifat umum dan tidak menggantikan saran medis. Jika Anda sedang mengalami kecemasan berat, gangguan tidur yang menetap, atau kondisi kesehatan lain, konsultasikan dengan tenaga kesehatan. Untuk panduan lengkap, tonton langsung videonya di YouTube.
-    </div>
-  </article>
-
-  <!-- Artikel URST -->
-  <article class="article" id="urst">
-    <a class="back" href="#artikel">← Kembali ke beranda</a>
-
-    <div class="article-cover cover-2">Protokol URST untuk Tidur yang Lebih Berkualitas</div>
-
-    <div class="meta"><span class="tag">Tidur</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
-
-    <section class="video-block">
-      <h2>Tonton Videonya</h2>
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/sUHb67PtqK4"
-          title="Protokol URST"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <a class="video-link" href="https://youtu.be/sUHb67PtqK4" target="_blank" rel="noopener">Buka di YouTube →</a>
-    </section>
-
-    <div class="article-body">
-      <p>Tidur sering dianggap hanya soal berapa lama kita memejamkan mata. Padahal, kualitas tidur sangat bergantung pada kebiasaan dan lingkungan di sekitar kita. Dalam video yang dibahas Dan Go, ada empat pilar yang dikenal sebagai URST: Environment, Routine, Supplementation, dan Tracking. Ia menekankan bahwa ketika kualitas tidur membaik, energi dan kesehatan secara keseluruhan ikut membaik.</p>
-
-      <h2>Environment: menjadikan kamar untuk tidur</h2>
-      <p>Kamar tidur sebaiknya hanya digunakan untuk tidur dan aktivitas intim, bukan untuk bekerja atau menonton di ranjang. Lampu sebaiknya diredupkan di malam hari, dan tirai yang menghalangi cahaya jalan atau lampu luar bisa membantu. Masker tidur juga bisa dipakai jika kamar sulit dibuat gelap.</p>
-      <p>Video ini juga membahas mouth taping, yaitu menutup mulut dengan selotip agar tidur lewat hidung. Cara ini tidak cocok untuk semua orang. Jangan melakukannya jika hidung sedang tersumbat, sering sulit bernapas, atau memiliki gangguan napas saat tidur. Konsultasikan dulu dengan dokter sebelum mencobanya.</p>
-
-      <h2>Routine: konsistensi adalah kunci</h2>
-      <p>Pergi tidur dan bangun di jam yang sama setiap hari, termasuk akhir pekan, membantu tubuh memiliki ritme yang stabil. Paparan cahaya terang di pagi hari juga dianjurkan karena membantu mengatur jam biologis. Selain itu, berhentilah makan sekitar 3 sampai 5 jam sebelum tidur agar tubuh tidak sibuk mencerna ketika seharusnya beristirahat.</p>
-
-      <h2>Supplementation: teh dan suplemen malam</h2>
-      <p>Dalam videonya, Dan Go menyebut ritual teh tidur yang berisi teh chamomile, glycine, magnesium glycinate, dan sedikit elektrolit. Chamomile dikenal mengandung apigenin yang sering dikaitkan dengan rasa tenang. Namun, tidak ada jaminan hasil yang sama untuk setiap orang, dan suplemen tetap perlu dikonsultasikan dengan dokter atau apoteker, terutama jika Anda sedang mengonsumsi obat rutin atau memiliki kondisi kesehatan tertentu. Klaim bahwa elektrolit dapat mengurangi frekuensi terbangun untuk buang air kecil sebaiknya juga dibicarakan dengan dokter.</p>
-
-      <h2>Tracking: mengukur kemajuan</h2>
-      <p>Mencatat kualitas tidur membantu Anda melihat apakah kebiasaan baru benar-benar berpengaruh. Video ini menyoroti tidur nyenyak (deep sleep), tidur REM, dan latensi tidur, yaitu waktu yang dibutuhkan untuk benar-benar tertidur. Apple Watch disebut sebagai salah satu pilihan pelacak. Perlu diingat bahwa pelacak tidur hanya memberi perkiraan, jadi gunakan angkanya untuk melihat tren, bukan sebagai diagnosis.</p>
-
-      <h2>Mulai dari satu pilar</h2>
-      <p>Tidak perlu menjalankan empat pilar sekaligus. Mulailah dengan satu yang paling mudah, misalnya jam tidur yang konsisten selama dua minggu. Setelah itu, tambahkan pilar berikutnya dan perhatikan perubahannya.</p>
-    </div>
-
-    <div class="note-box">
-      Artikel ini merangkum isi video untuk tujuan informasi dan tidak menggantikan saran medis. Jika Anda sering sulit tidur, mendengkur keras, atau tetap lelah meski sudah cukup tidur, periksakan diri ke dokter.
-    </div>
-  </article>
-
-  <!-- Artikel Huberman -->
-  <article class="article" id="huberman">
-    <a class="back" href="#artikel">← Kembali ke beranda</a>
-
-    <div class="article-cover cover-4">Cara Sehat Mengikuti Protokol Huberman</div>
-
-    <div class="meta"><span class="tag">Kesehatan</span><span>10 Des 2026</span><span>· 6 menit baca</span></div>
-
-    <section class="video-block">
-      <h2>Tonton Videonya</h2>
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/zSgRfl4GbPw"
-          title="Protokol Huberman"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
-      </div>
-      <a class="video-link" href="https://www.youtube.com/watch?v=zSgRfl4GbPw" target="_blank" rel="noopener">Buka di YouTube →</a>
-    </section>
-
-    <div class="article-body">
-      <p>Andrew Huberman, ahli neurosains di Stanford, dikenal lewat podcast Huberman Lab yang membahas cara kerja otak dan tubuh serta kebiasaan sehari-hari yang bisa mendukungnya. Banyak orang tertarik pada "protokol" yang ia bagikan karena bentuknya sederhana: langkah-langkah yang bisa dilakukan setiap hari. Namun, protokol yang baik hanya bermanfaat jika dijalankan dengan cara yang tepat. Berikut panduan untuk memulainya dengan sehat.</p>
-
-      <h2>Mulai dengan satu kebiasaan</h2>
-      <p>Kesalahan yang paling sering terjadi adalah langsung mencoba semua kebiasaan sekaligus. Hasilnya biasanya cepat menyerah. Pilih satu kebiasaan, jalankan selama dua sampai tiga minggu, lalu lihat apakah ada perubahan pada tidur, energi, atau suasana hati Anda sebelum menambah yang lain.</p>
-
-      <h2>Cahaya pagi</h2>
-      <p>Salah satu anjuran yang paling dikenal adalah berjemur atau berada di luar ruangan pada pagi hari. Paparan cahaya alami membantu mengatur jam biologis tubuh, sehingga Anda lebih mudah tidur di malam hari. Cukup sekitar 10 hingga 30 menit, dan tidak perlu menatap matahari langsung.</p>
-
-      <h2>Kafein dengan jeda</h2>
-      <p>Kafein tetap bisa dinikmati, tetapi waktunya perlu diatur. Banyak orang disarankan membatasi konsumsi kafein beberapa jam sebelum tidur, karena efeknya bisa bertahan lebih lama dari yang dirasakan. Jika Anda sulit tidur, coba geser jadwal kopi ke pagi atau siang hari.</p>
-
-      <h2>Tidur yang konsisten</h2>
-      <p>Jam tidur dan bangun yang relatif tetap membantu tubuh bekerja lebih teratur. Kamar yang gelap, sejuk, dan tenang juga mendukung tidur yang lebih nyenyak. Hindari layar terang beberapa puluh menit sebelum tidur, atau gunakan mode malam jika harus memakainya.</p>
-
-      <h2>Olahraga yang sesuai</h2>
-      <p>Aktivitas fisik, mulai dari jalan kaki hingga latihan beban, mendukung kesehatan tubuh dan pikiran. Anda tidak perlu langsung berlatih berat. Mulailah dari intensitas yang bisa Anda jalani secara rutin.</p>
-
-      <h2>Suplemen: berhati-hatilah</h2>
-      <p>Protokol sering membahas suplemen, tetapi tidak semua orang membutuhkannya, dan beberapa bisa berinteraksi dengan obat atau kondisi tertentu. Jika Anda ingin mencobanya, konsultasikan dulu dengan dokter atau apoteker, terutama jika Anda sedang mengonsumsi obat rutin atau memiliki riwayat penyakit.</p>
-    </div>
-
-    <div class="note-box">
-      Informasi di artikel ini bersifat umum dan tidak menggantikan saran medis. Jika Anda memiliki gangguan tidur, kecemasan, atau kondisi kesehatan lain, periksakan diri ke tenaga kesehatan sebelum mengubah kebiasaan secara besar-besaran. Untuk detail protokol yang lengkap, selalu rujuk langsung ke sumber resminya.
-    </div>
-  </article>
+  <div class="note-box">
+    Ringkasan ini dibuat untuk tujuan informasi. Untuk detail lengkap dan contoh-contoh dari penulis, baca langsung buku aslinya.
+  </div>
 
 </main>
 
 <script>
-  // Ganti tema terang/gelap
+  // Toggle tema terang/gelap
   const root = document.documentElement;
   const toggle = document.getElementById('themeToggle');
   toggle.addEventListener('click', () => {
     const isDark = root.getAttribute('data-theme') === 'dark' ||
       (!root.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
     root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  });
-
-  // Form langganan (demo, belum terhubung ke layanan email)
-  document.getElementById('subForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = document.getElementById('email').value;
-    document.getElementById('note').textContent = 'Terima kasih! ' + email + ' sudah terdaftar (demo).';
-    e.target.reset();
   });
 </script>
 </body>
